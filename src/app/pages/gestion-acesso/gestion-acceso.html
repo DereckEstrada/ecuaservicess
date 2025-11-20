@@ -1,0 +1,129 @@
+<div class="container-fluid py-4">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h1 class="text-primary fw-bold">Gestión de Accesos</h1>
+      <p class="text-muted">Administración de usuarios y control de acceso al sistema</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>
+            <div class="row w-100 align-items-center">
+              <div class="col-md-8 col-12 mb-3 mb-md-0">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Buscar</mat-label>
+                  <input matInput (keyup)="applyFilter($event)" placeholder="Filtrar por nombre, cédula, rol...">
+                  <mat-icon matSuffix>search</mat-icon>
+                </mat-form-field>
+              </div>
+
+              <div class="col-md-4 col-12 text-md-end">
+                <button mat-raised-button color="primary" (click)="agregarAcceso()" class="w-100 w-md-auto">
+                  <mat-icon>add</mat-icon>
+                  Nuevo Acceso
+                </button>
+              </div>
+            </div>
+          </mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+          <div class="table-responsive mt-3">
+            <table mat-table [dataSource]="dataSource" class="mat-elevation-z2 w-100">
+
+              <!-- Columna ID -->
+              <ng-container matColumnDef="id">
+                <th mat-header-cell *matHeaderCellDef class="fw-bold"> ID </th>
+                <td mat-cell *matCellDef="let acceso"> {{acceso.id}} </td>
+              </ng-container>
+
+              <!-- Columna Nombre Completo -->
+              <ng-container matColumnDef="nombreCompleto">
+                <th mat-header-cell *matHeaderCellDef class="fw-bold"> Nombre Completo </th>
+                <td mat-cell *matCellDef="let acceso"> {{acceso.nombreCompleto}} </td>
+              </ng-container>
+
+              <!-- Columna Cédula -->
+              <ng-container matColumnDef="cedula">
+                <th mat-header-cell *matHeaderCellDef class="fw-bold"> Cédula </th>
+                <td mat-cell *matCellDef="let acceso"> {{acceso.cedula}} </td>
+              </ng-container>
+
+              <!-- Columna Rol -->
+              <ng-container matColumnDef="rol">
+                <th mat-header-cell *matHeaderCellDef class="fw-bold"> Rol </th>
+                <td mat-cell *matCellDef="let acceso">
+                  <span class="badge"
+                        [ngClass]="{
+                          'bg-primary': acceso.rol === 'Administrador',
+                          'bg-info': acceso.rol === 'Supervisor',
+                          'bg-warning': acceso.rol === 'Operador',
+                          'bg-success': acceso.rol === 'Guardia'
+                        }">
+                    {{acceso.rol}}
+                  </span>
+                </td>
+              </ng-container>
+
+              <!-- Columna Departamento -->
+              <ng-container matColumnDef="departamento">
+                <th mat-header-cell *matHeaderCellDef class="fw-bold"> Departamento </th>
+                <td mat-cell *matCellDef="let acceso"> {{acceso.departamento}} </td>
+              </ng-container>
+
+              <!-- Columna Fecha Registro -->
+              <ng-container matColumnDef="fechaRegistro">
+                <th mat-header-cell *matHeaderCellDef class="fw-bold"> Fecha Registro </th>
+                <td mat-cell *matCellDef="let acceso"> {{acceso.fechaRegistro | date:'dd/MM/yyyy'}} </td>
+              </ng-container>
+
+              <!-- Columna Estado -->
+              <ng-container matColumnDef="estado">
+                <th mat-header-cell *matHeaderCellDef class="fw-bold"> Estado </th>
+                <td mat-cell *matCellDef="let acceso">
+                  <span class="badge" [ngClass]="acceso.estado === 'Activo' ? 'bg-success' : 'bg-danger'">
+                    {{acceso.estado}}
+                  </span>
+                </td>
+              </ng-container>
+
+              <!-- Columna Acciones -->
+              <ng-container matColumnDef="acciones">
+                <th mat-header-cell *matHeaderCellDef class="fw-bold"> Acciones </th>
+                <td mat-cell *matCellDef="let acceso">
+                  <button mat-icon-button color="primary"
+                          (click)="editarAcceso(acceso)"
+                          matTooltip="Editar acceso"
+                          class="me-1">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button mat-icon-button color="warn"
+                          (click)="eliminarAcceso(acceso)"
+                          matTooltip="Eliminar acceso">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row"></tr>
+
+              <!-- Mensaje cuando no hay datos -->
+              <tr class="mat-row" *matNoDataRow>
+                <td class="mat-cell text-center py-5" colspan="8">
+                  <div class="d-flex flex-column align-items-center">
+                    <mat-icon class="text-muted mb-2" style="font-size: 48px; width: 48px; height: 48px;">info</mat-icon>
+                    <p class="text-muted mb-0">No se encontraron registros que coincidan con el filtro "{{dataSource.filter}}"</p>
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

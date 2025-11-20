@@ -1,0 +1,21 @@
+<div class="container mt-5">
+  <div class="jumbotron bg-light p-5 rounded">
+    <h1 class="display-4">Bienvenido al Sistema</h1>
+    <p class="lead">Panel principal de administración</p>
+    <hr class="my-4">
+    <p>Seleccione un módulo para comenzar a trabajar</p>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-md-6 col-lg-3 mb-4" *ngFor="let module of modules">
+      <div class="card h-100 shadow-sm hover-card">
+        <div class="card-body text-center">
+          <i class="bi {{ module.icon }} display-1 text-primary mb-3"></i>
+          <h5 class="card-title">{{ module.title }}</h5>
+          <p class="card-text text-muted">{{ module.description }}</p>
+          <a [routerLink]="module.route" class="btn btn-primary">Acceder</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
